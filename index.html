@@ -1,0 +1,1690 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090912">
+<meta name="description" content="Discover and play browser games on UNLOQ.">
+<title>UNLOQ — Unlock Your Play</title>
+
+<style>
+:root{
+  --bg:#090912;
+  --panel:#11111d;
+  --panel2:#171727;
+  --border:rgba(255,255,255,.08);
+  --text:#f5f3ff;
+  --muted:#9291a8;
+  --purple:#8b5cf6;
+  --pink:#ec4899;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;
+  min-height:100vh;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+.sidebar{
+  width:245px;
+  position:fixed;
+  inset:0 auto 0 0;
+  z-index:50;
+  background:#0d0d18;
+  border-right:1px solid var(--border);
+  padding:24px 16px;
+  overflow-y:auto;
+  transition:transform .25s ease;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:5px 9px 28px;
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.logo-mark{
+  width:35px;height:35px;border-radius:11px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  color:white;font-weight:900;
+}
+.logo span:last-child{
+  background:linear-gradient(90deg,#fff,#b9a1ff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.side-label{
+  color:#77768e;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  padding:13px 10px 9px;
+}
+.nav-btn{
+  width:100%;
+  border:0;
+  color:#aaa9bd;
+  background:transparent;
+  padding:11px 12px;
+  border-radius:11px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-align:left;
+  margin:3px 0;
+  transition:.2s;
+}
+.nav-btn:hover,.nav-btn.active{
+  color:white;
+  background:linear-gradient(90deg,rgba(139,92,246,.22),rgba(139,92,246,.06));
+}
+.nav-btn.active{box-shadow:inset 3px 0 var(--purple)}
+.nav-icon{width:20px;text-align:center}
+.side-category{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.side-count{font-size:11px;color:#77768e}
+
+.main{margin-left:245px;min-height:100vh}
+.topbar{
+  height:76px;
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:rgba(9,9,18,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:0 30px;
+}
+.menu-btn{
+  display:none;
+  border:1px solid var(--border);
+  color:white;
+  background:var(--panel);
+  width:40px;height:40px;
+  border-radius:10px;
+}
+.search-wrap{position:relative;flex:1;max-width:570px}
+.search-wrap span{
+  position:absolute;
+  left:15px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#77768e;
+}
+.search{
+  width:100%;
+  background:#151522;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px 15px 12px 43px;
+  color:white;
+  outline:none;
+}
+.search:focus{border-color:var(--purple)}
+.top-right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.status{
+  color:#aaa9bd;
+  font-size:12px;
+  padding:9px 12px;
+  border:1px solid var(--border);
+  border-radius:20px;
+}
+.status i{
+  display:inline-block;
+  width:7px;height:7px;
+  background:#22c55e;
+  border-radius:50%;
+  margin-right:6px;
+}
+.content{padding:28px 30px 55px;max-width:1600px;margin:auto}
+
+.hero{
+  position:relative;
+  min-height:245px;
+  border-radius:22px;
+  padding:38px;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 80% 20%,rgba(236,72,153,.35),transparent 35%),
+    radial-gradient(circle at 65% 100%,rgba(139,92,246,.5),transparent 40%),
+    linear-gradient(120deg,#21133e,#171329 65%,#301536);
+  border:1px solid rgba(255,255,255,.09);
+  display:flex;
+  align-items:center;
+}
+.hero:after{
+  content:"UNLOQ";
+  position:absolute;
+  right:3%;bottom:-25px;
+  font-size:clamp(70px,13vw,170px);
+  font-weight:1000;
+  letter-spacing:-8px;
+  color:rgba(255,255,255,.045);
+  pointer-events:none;
+}
+.hero-content{position:relative;z-index:1;max-width:570px}
+.hero-tag{
+  color:#d8c8ff;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin-bottom:14px;
+}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin-bottom:13px}
+.hero h1 span{
+  background:linear-gradient(90deg,#c4a5ff,#f0a5db);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero p{color:#c2bad5;line-height:1.6;max-width:450px;font-size:14px}
+.hero-btn{
+  margin-top:22px;
+  border:0;
+  border-radius:10px;
+  padding:12px 18px;
+  color:white;
+  font-weight:800;
+  background:linear-gradient(100deg,var(--purple),var(--pink));
+}
+.ad-slot{
+  min-height:90px;
+  margin:23px 0;
+  border:1px dashed rgba(255,255,255,.12);
+  border-radius:13px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#68677c;
+  font-size:10px;
+  letter-spacing:2px;
+  background:rgba(255,255,255,.012);
+}
+.section-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin:30px 0 17px;
+}
+.section-head h2{font-size:20px;font-weight:850}
+.section-head p{color:var(--muted);font-size:12px;margin-top:5px}
+.result-info{color:var(--muted);font-size:12px}
+.category-list{
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding:2px 1px 12px;
+  scrollbar-width:thin;
+}
+.category-btn{
+  white-space:nowrap;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:9px 13px;
+  color:#aaa9bd;
+  background:#141421;
+  font-size:12px;
+  font-weight:700;
+  transition:.2s;
+}
+.category-btn:hover{border-color:#8b5cf6;color:white}
+.category-btn.active{
+  background:linear-gradient(100deg,var(--purple),#7044d5);
+  border-color:transparent;
+  color:white;
+}
+.category-btn small{opacity:.7;margin-left:6px}
+.toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:14px 0 18px;
+}
+.toolbar-left{color:var(--muted);font-size:12px}
+.sort-select{
+  background:#151522;
+  color:#d8d7e5;
+  border:1px solid var(--border);
+  padding:9px 12px;
+  border-radius:9px;
+  outline:none;
+}
+.games-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(165px,1fr));
+  gap:17px;
+}
+.game-card{
+  min-width:0;
+  position:relative;
+  background:#13131f;
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform .2s,border-color .2s;
+}
+.game-card:hover{transform:translateY(-5px);border-color:rgba(139,92,246,.7)}
+.game-thumb{
+  width:100%;
+  aspect-ratio:1.35;
+  object-fit:cover;
+  display:block;
+  background:#242337;
+}
+.game-placeholder{
+  width:100%;
+  aspect-ratio:1.35;
+  display:grid;
+  place-items:center;
+  font-size:35px;
+  background:linear-gradient(135deg,#292044,#19192b);
+}
+.game-info{padding:11px}
+.game-title{
+  font-size:13px;
+  font-weight:750;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.game-category{color:var(--muted);font-size:10px;margin-top:6px}
+.game-provider{
+  color:#a78bfa;
+  font-size:9px;
+  margin-top:6px;
+}
+.fav-btn{
+  position:absolute;
+  right:8px;top:8px;
+  width:31px;height:31px;
+  border:0;
+  border-radius:9px;
+  background:rgba(10,10,18,.8);
+  color:white;
+  font-size:16px;
+}
+.fav-btn.saved{color:#fb7185}
+.empty-state{
+  grid-column:1/-1;
+  text-align:center;
+  padding:65px 15px;
+  color:var(--muted);
+  background:#12121e;
+  border:1px solid var(--border);
+  border-radius:15px;
+}
+.empty-state strong{display:block;color:white;font-size:18px;margin-bottom:8px}
+.load-wrap{text-align:center;margin:28px 0}
+.load-btn{
+  border:1px solid rgba(139,92,246,.45);
+  color:white;
+  background:#19152a;
+  border-radius:10px;
+  padding:12px 24px;
+  font-weight:750;
+}
+.load-btn:hover{background:#292044}
+.load-btn:disabled{opacity:.5;cursor:not-allowed}
+.footer{
+  border-top:1px solid var(--border);
+  margin-top:50px;
+  padding:25px 0;
+  color:#77768e;
+  font-size:12px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.info-page{
+  display:none;
+  min-height:60vh;
+  padding:40px;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:#12121e;
+}
+.info-page h2{font-size:28px;margin-bottom:15px}
+.info-page p{color:var(--muted);line-height:1.8}
+
+/* GAME DETAILS */
+
+.details-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:90;
+  overflow-y:auto;
+  background:#090912;
+}
+.details-top{
+  height:65px;
+  position:sticky;
+  top:0;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 25px;
+  background:rgba(9,9,18,.92);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
+}
+.details-brand{
+  font-weight:950;
+  font-size:20px;
+  letter-spacing:2px;
+  color:#c4a5ff;
+}
+.details-content{
+  max-width:1050px;
+  margin:35px auto;
+  padding:0 25px 50px;
+}
+.details-image-wrap{
+  width:100%;
+  max-height:430px;
+  overflow:hidden;
+  border-radius:20px;
+  background:#171727;
+  border:1px solid var(--border);
+}
+.details-image-wrap img{
+  display:block;
+  width:100%;
+  max-height:430px;
+  object-fit:cover;
+}
+.details-information{padding:28px 2px}
+.details-tag{
+  color:#b99aff;
+  font-size:11px;
+  font-weight:850;
+  letter-spacing:2px;
+  margin-bottom:12px;
+}
+.details-information h1{
+  font-size:clamp(27px,5vw,42px);
+  font-weight:900;
+  margin-bottom:12px;
+}
+.details-category{
+  display:inline-block;
+  padding:7px 12px;
+  background:#211936;
+  color:#c9b4ff;
+  border-radius:8px;
+  font-size:12px;
+  margin-bottom:20px;
+}
+.details-description{
+  color:#b3b1c5;
+  font-size:14px;
+  line-height:1.8;
+  max-width:750px;
+  white-space:pre-line;
+}
+.instructions-box{
+  margin-top:25px;
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:#12121e;
+}
+.instructions-box h3{margin-bottom:10px;font-size:16px}
+.instructions-box p{
+  color:#aaa9bd;
+  font-size:13px;
+  line-height:1.8;
+  white-space:pre-line;
+}
+.details-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:27px;
+}
+.details-play,.details-favorite{
+  border:0;
+  border-radius:11px;
+  padding:14px 23px;
+  font-weight:850;
+  font-size:14px;
+}
+.details-play{
+  color:white;
+  background:linear-gradient(100deg,#8b5cf6,#ec4899);
+  min-width:180px;
+}
+.details-play:hover{filter:brightness(1.15)}
+.details-favorite{
+  background:#1b1b2b;
+  color:white;
+  border:1px solid var(--border);
+}
+.details-provider{color:#66657c;font-size:11px;margin-top:25px}
+
+/* GAME PLAYER */
+
+.player-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#05050b;
+  flex-direction:column;
+}
+.player-top{
+  height:58px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  padding:0 17px;
+  gap:15px;
+  background:#10101b;
+  border-bottom:1px solid var(--border);
+}
+.player-name{
+  font-weight:800;
+  flex:1;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.player-action{
+  border:1px solid var(--border);
+  background:#1b1b2b;
+  color:white;
+  border-radius:9px;
+  padding:8px 12px;
+}
+.player-frame{
+  width:100%;
+  height:calc(100% - 58px);
+  border:0;
+  background:#000;
+}
+.toast{
+  position:fixed;
+  bottom:22px;
+  left:50%;
+  transform:translate(-50%,20px);
+  background:#27243a;
+  color:white;
+  border:1px solid var(--border);
+  padding:11px 17px;
+  border-radius:10px;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+  z-index:200;
+  font-size:13px;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.overlay-bg{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.65);
+  z-index:40;
+}
+
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .overlay-bg.show{display:block}
+  .main{margin-left:0}
+  .menu-btn{display:block}
+  .topbar{padding:0 16px}
+  .content{padding:20px 16px 40px}
+}
+@media(max-width:560px){
+  .status{display:none}
+  .hero{padding:27px 22px;min-height:230px}
+  .games-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .game-info{padding:9px}
+  .game-title{font-size:12px}
+  .section-head h2{font-size:18px}
+  .toolbar{align-items:flex-start;flex-direction:column}
+  .info-page{padding:25px}
+  .details-content{margin:18px auto;padding:0 15px 35px}
+  .details-image-wrap{border-radius:13px}
+  .details-buttons{flex-direction:column}
+  .details-play,.details-favorite{width:100%}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+  <div class="logo">
+    <span class="logo-mark">U</span>
+    <span>UNLOQ</span>
+  </div>
+
+  <div class="side-label">DISCOVER</div>
+  <button class="nav-btn active" data-page="home">
+    <span class="nav-icon">⌂</span>Home
+  </button>
+  <button class="nav-btn" data-page="popular">
+    <span class="nav-icon">🔥</span>Popular Games
+  </button>
+  <button class="nav-btn" data-page="new">
+    <span class="nav-icon">✦</span>Recently Added
+  </button>
+
+  <div class="side-label">YOUR LIBRARY</div>
+  <button class="nav-btn" data-page="favorites">
+    <span class="nav-icon">♡</span>Favorites
+  </button>
+  <button class="nav-btn" data-page="recent">
+    <span class="nav-icon">◷</span>Recently Played
+  </button>
+
+  <div class="side-label">CATEGORIES</div>
+  <div id="sidebarCategories">
+    <button class="nav-btn" data-category="All">
+      <span class="nav-icon">▦</span>All Games
+    </button>
+  </div>
+
+  <div class="side-label">MORE</div>
+  <button class="nav-btn" data-page="about">
+    <span class="nav-icon">ⓘ</span>About UNLOQ
+  </button>
+</aside>
+
+<div class="overlay-bg" id="overlayBg"></div>
+
+<main class="main">
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn">☰</button>
+  <div class="search-wrap">
+    <span>⌕</span>
+    <input class="search" id="searchInput" type="search"
+      placeholder="Search games...">
+  </div>
+  <div class="top-right">
+    <div class="status"><i></i>Game library</div>
+  </div>
+</header>
+
+<div class="content">
+<section id="homeView">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">WELCOME TO UNLOQ</div>
+      <h1>Unlock your <span>play.</span></h1>
+      <p>Discover exciting browser games, explore new categories and jump straight into the action.</p>
+      <button class="hero-btn" id="exploreBtn">Explore Games →</button>
+    </div>
+  </section>
+
+  <div class="ad-slot">ADVERTISEMENT SPACE · NOT ACTIVE YET</div>
+
+  <div class="section-head">
+    <div>
+      <h2>Explore Categories</h2>
+      <p>Choose a category to find your next game.</p>
+    </div>
+  </div>
+
+  <div class="category-list" id="categoryList">
+    <button class="category-btn active" data-category="All">All Games</button>
+  </div>
+
+  <div class="section-head">
+    <div>
+      <h2 id="sectionTitle">All Games</h2>
+      <p id="sectionSubtitle">Explore the game library.</p>
+    </div>
+    <div class="result-info" id="resultCount">Loading...</div>
+  </div>
+
+  <div class="toolbar">
+    <div class="toolbar-left" id="toolbarMessage">
+      Discover something new.
+    </div>
+    <select class="sort-select" id="sortSelect" aria-label="Sort games">
+      <option value="recent">Recently Added</option>
+      <option value="az">Name: A–Z</option>
+      <option value="za">Name: Z–A</option>
+    </select>
+  </div>
+
+  <div class="games-grid" id="gamesGrid">
+    <div class="empty-state">
+      <strong>Loading games...</strong>
+      Please wait while we load the library.
+    </div>
+  </div>
+
+  <div class="load-wrap">
+    <button class="load-btn" id="loadMoreBtn">Load More Games</button>
+  </div>
+
+  <div class="ad-slot">ADVERTISEMENT SPACE · NOT ACTIVE YET</div>
+</section>
+
+<section class="info-page" id="aboutPage">
+  <h2>About UNLOQ</h2>
+  <p>UNLOQ is a browser-game discovery platform designed to make finding and playing web games simple. Browse categories, save favorites and discover games from our supported game providers.</p>
+  <br>
+  <p>Games may be hosted by third-party providers. Their availability and playback are subject to the provider's rules and embedding permissions.</p>
+</section>
+
+<footer class="footer">
+  <span>© 2026 UNLOQ. Unlock Your Play.</span>
+  <span>Made for players.</span>
+</footer>
+</div>
+</main>
+</div>
+
+<!-- GAME DETAILS -->
+<div class="details-overlay" id="detailsOverlay">
+  <div class="details-top">
+    <button class="player-action" id="backToLibrary">← Back to games</button>
+    <div class="details-brand">UNLOQ</div>
+  </div>
+
+  <div class="details-content">
+    <div class="details-image-wrap">
+      <img id="detailsImage" src="" alt="Game thumbnail">
+    </div>
+
+    <div class="details-information">
+      <div class="details-tag">GAME DETAILS</div>
+      <h1 id="detailsTitle">Game title</h1>
+      <div class="details-category" id="detailsCategory"></div>
+      <p class="details-description" id="detailsDescription"></p>
+
+      <div class="instructions-box">
+        <h3>How to Play</h3>
+        <p id="detailsInstructions">Instructions are not available.</p>
+      </div>
+
+      <div class="details-buttons">
+        <button class="details-play" id="detailsPlayBtn">▶ Play Now</button>
+        <button class="details-favorite" id="detailsFavoriteBtn">♡ Add to Favorites</button>
+      </div>
+
+      <div class="details-provider" id="detailsProvider">
+        Game provided by UNLOQ
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GAME PLAYER -->
+<div class="player-overlay" id="playerOverlay">
+  <div class="player-top">
+    <button class="player-action" id="closePlayer">← Back</button>
+    <div class="player-name" id="playerName">Game</div>
+    <button class="player-action" id="fullscreenBtn">Fullscreen</button>
+  </div>
+
+  <iframe
+    class="player-frame"
+    id="gameFrame"
+    title="Game player"
+    allow="fullscreen; autoplay; gamepad; accelerometer; gyroscope; clipboard-read; clipboard-write; encrypted-media; picture-in-picture"
+    allowfullscreen
+    referrerpolicy="strict-origin-when-cross-origin">
+  </iframe>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* =====================================
+   CONFIGURATION
+===================================== */
+
+const FEED_URL =
+  "https://gamemonetize.com/feed.php?format=0&num=200&page=";
+
+const PAGE_SIZE = 200;
+
+let games = [];
+let feedPage = 1;
+let feedEnded = false;
+let loading = false;
+
+let playgamaLoaded = false;
+let playgamaLoading = false;
+
+let currentCategory = "All";
+let currentPage = "home";
+let currentGame = null;
+let selectedDetailsGame = null;
+let sortMode = "recent";
+let toastTimer = null;
+
+/* =====================================
+   STORAGE
+===================================== */
+
+function readStorage(key, fallback) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    return value ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeStorage(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {}
+}
+
+let favorites = readStorage("unloq_favorites", []);
+let recent = readStorage("unloq_recent", []);
+
+/* =====================================
+   DOM HELPERS
+===================================== */
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function showToast(message) {
+  const toast = $("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2300);
+}
+
+function normalizeCategory(value) {
+  return String(value || "Other")
+    .trim()
+    .replace(/\s+/g, " ") || "Other";
+}
+
+function categoryKey(value) {
+  return normalizeCategory(value).toLocaleLowerCase();
+}
+
+/* =====================================
+   URL VALIDATION
+===================================== */
+
+function isAllowedProviderURL(value) {
+  try {
+    const url = new URL(value);
+    const host = url.hostname.toLowerCase();
+
+    return url.protocol === "https:" && (
+      host === "gamemonetize.com" ||
+      host.endsWith(".gamemonetize.com") ||
+      host === "gamemonetize.co" ||
+      host.endsWith(".gamemonetize.co") ||
+      host === "playgama.com" ||
+      host.endsWith(".playgama.com") ||
+      host === "static.playgama.com"
+    );
+  } catch {
+    return false;
+  }
+}
+
+/* =====================================
+   GAMEMONETIZE NORMALIZATION
+===================================== */
+
+function getFeedArray(data) {
+  if (Array.isArray(data)) return data;
+  if (Array.isArray(data.games)) return data.games;
+  if (Array.isArray(data.data)) return data.data;
+  if (Array.isArray(data.results)) return data.results;
+  return [];
+}
+
+function normalizeGame(item) {
+  if (!item || typeof item !== "object") return null;
+
+  const id = String(item.id ?? item.game_id ?? "").trim();
+  const title = String(item.title ?? item.name ?? "").trim();
+
+  const embedUrl = String(
+    item.url ?? item.game_url ?? item.gameUrl ?? ""
+  ).trim();
+
+  const thumb = String(
+    item.thumb ?? item.thumbnail ?? item.image ?? ""
+  ).trim();
+
+  if (!id || !title || !isAllowedProviderURL(embedUrl)) {
+    return null;
+  }
+
+  if (thumb && !isAllowedProviderURL(thumb)) {
+    return null;
+  }
+
+  const category = normalizeCategory(item.category);
+
+  if (/shooting|weapon|gun/i.test(category)) {
+    return null;
+  }
+
+  return {
+    id: "gm-" + id,
+    title,
+    category,
+    description: String(item.description || ""),
+    instructions: String(item.instructions || ""),
+    thumb,
+    embedUrl,
+    provider: "GameMonetize",
+    width: Number(item.width) || 800,
+    height: Number(item.height) || 600
+  };
+}
+
+/* =====================================
+   PLAYGAMA JSON PROVIDER
+===================================== */
+
+function getPlaygamaArray(data) {
+  if (Array.isArray(data)) return data;
+
+  if (Array.isArray(data.segments)) {
+    return data.segments.flatMap(segment =>
+      Array.isArray(segment.hits) ? segment.hits : []
+    );
+  }
+
+  if (Array.isArray(data.hits)) return data.hits;
+  if (Array.isArray(data.games)) return data.games;
+
+  return [];
+}
+
+function normalizePlaygamaGame(item) {
+  if (!item || typeof item !== "object") return null;
+
+  const id = String(item.id || "").trim();
+  const title = String(item.title || "").trim();
+  const gameURL = String(item.gameURL || "").trim();
+
+  if (!id || !title || !gameURL) return null;
+
+  try {
+    const url = new URL(gameURL);
+
+    if (
+      url.protocol !== "https:" ||
+      url.hostname !== "playgama.com" ||
+      !url.pathname.startsWith("/export/game/")
+    ) {
+      return null;
+    }
+  } catch {
+    return null;
+  }
+
+  const genres = Array.isArray(item.genres)
+    ? item.genres
+    : [];
+
+  const tags = Array.isArray(item.tags)
+    ? item.tags
+    : [];
+
+  const category = normalizeCategory(
+    genres[0] || "Other"
+  );
+
+  if (/shooting|weapon|gun/i.test(
+    category + " " + tags.join(" ")
+  )) {
+    return null;
+  }
+
+  const images = Array.isArray(item.images)
+    ? item.images
+    : [];
+
+  const thumb = images.find(image =>
+    isAllowedProviderURL(image)
+  ) || "";
+
+  return {
+    id: "pg-" + id,
+    title,
+    category,
+    description: String(item.description || ""),
+    instructions: String(item.howToPlayText || ""),
+    thumb,
+    embedUrl: gameURL,
+    provider: "Playgama",
+    width: 800,
+    height: 450
+  };
+}
+
+async function loadPlaygamaGames() {
+  if (playgamaLoaded || playgamaLoading) return;
+
+  playgamaLoading = true;
+
+  try {
+    const response = await fetch("./games.json", {
+      method: "GET",
+      cache: "no-cache"
+    });
+
+    if (!response.ok) {
+      throw new Error(
+        "Could not load games.json: " + response.status
+      );
+    }
+
+    const data = await response.json();
+    const records = getPlaygamaArray(data);
+
+    if (!records.length) {
+      throw new Error("No Playgama games found in JSON.");
+    }
+
+    const existing = new Set(
+      games.map(game => game.id)
+    );
+
+    let added = 0;
+
+    for (const record of records) {
+      const game = normalizePlaygamaGame(record);
+
+      if (game && !existing.has(game.id)) {
+        games.push(game);
+        existing.add(game.id);
+        added++;
+      }
+    }
+
+    playgamaLoaded = true;
+
+    console.log(
+      "UNLOQ: Added " + added + " Playgama games."
+    );
+
+    renderCategories();
+    renderGames();
+
+    showToast(
+      added.toLocaleString() + " Playgama games loaded!"
+    );
+
+  } catch (error) {
+    console.error("UNLOQ Playgama error:", error);
+
+    showToast(
+      "Playgama couldn't load. Check games.json."
+    );
+
+  } finally {
+    playgamaLoading = false;
+  }
+}
+
+/* =====================================
+   GAMEMONETIZE FEED LOADER
+===================================== */
+
+async function loadGames() {
+  if (loading || feedEnded) return;
+
+  loading = true;
+  updateLoadButton();
+
+  try {
+    const response = await fetch(FEED_URL + feedPage, {
+      method: "GET",
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("Feed request failed: " + response.status);
+    }
+
+    const data = await response.json();
+    const records = getFeedArray(data);
+
+    if (!records.length) {
+      feedEnded = true;
+      showToast("You've reached the end of the GameMonetize feed.");
+    } else {
+      const existing = new Set(games.map(game => game.id));
+      let added = 0;
+
+      for (const record of records) {
+        const game = normalizeGame(record);
+
+        if (game && !existing.has(game.id)) {
+          games.push(game);
+          existing.add(game.id);
+          added++;
+        }
+      }
+
+      feedPage++;
+
+      if (added === 0) {
+        feedEnded = true;
+        showToast("No more new GameMonetize games were returned.");
+      }
+
+      if (records.length < PAGE_SIZE) {
+        feedEnded = true;
+      }
+    }
+
+    renderCategories();
+    renderGames();
+
+  } catch (error) {
+    console.error("UNLOQ GameMonetize error:", error);
+
+    showToast("GameMonetize couldn't load. Check your connection.");
+
+    if (!games.length) {
+      $("gamesGrid").innerHTML = `
+        <div class="empty-state">
+          <strong>Couldn't load games</strong>
+          The game feed couldn't be reached. Try again.
+        </div>
+      `;
+    }
+
+  } finally {
+    loading = false;
+    updateLoadButton();
+  }
+}
+
+/* =====================================
+   CATEGORIES
+===================================== */
+
+function getCategories() {
+  const categoryMap = new Map();
+
+  for (const game of games) {
+    const key = categoryKey(game.category);
+
+    if (!categoryMap.has(key)) {
+      categoryMap.set(key, {
+        name: game.category,
+        count: 0
+      });
+    }
+
+    categoryMap.get(key).count++;
+  }
+
+  return [...categoryMap.values()]
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function renderCategories() {
+  const categories = getCategories();
+
+  $("categoryList").innerHTML = `
+    <button
+      class="category-btn ${currentCategory === "All" ? "active" : ""}"
+      data-category="All">
+      All Games <small>${games.length}</small>
+    </button>
+  ` + categories.map(category => `
+    <button
+      class="category-btn ${
+        categoryKey(currentCategory) === categoryKey(category.name)
+          ? "active"
+          : ""
+      }"
+      data-category="${escapeHTML(category.name)}">
+      ${escapeHTML(category.name)}
+      <small>${category.count}</small>
+    </button>
+  `).join("");
+
+  $("sidebarCategories").innerHTML = `
+    <button
+      class="nav-btn ${currentCategory === "All" ? "active" : ""}"
+      data-category="All">
+      <span class="nav-icon">▦</span>
+      <span>All Games</span>
+      <span class="side-count">${games.length}</span>
+    </button>
+  ` + categories.map(category => `
+    <button
+      class="nav-btn side-category ${
+        categoryKey(currentCategory) === categoryKey(category.name)
+          ? "active"
+          : ""
+      }"
+      data-category="${escapeHTML(category.name)}">
+      <span>${escapeHTML(category.name)}</span>
+      <span class="side-count">${category.count}</span>
+    </button>
+  `).join("");
+}
+
+/* =====================================
+   FILTER AND SORT
+===================================== */
+
+function getVisibleGames() {
+  const query = $("searchInput").value.trim().toLowerCase();
+
+  let result = [...games];
+
+  if (currentPage === "favorites") {
+    result = result.filter(game =>
+      favorites.includes(game.id)
+    );
+
+  } else if (currentPage === "recent") {
+    result = recent
+      .map(id => games.find(game => game.id === id))
+      .filter(Boolean);
+
+  } else if (currentPage === "popular") {
+    // The providers do not supply verified popularity statistics.
+    result = result.slice(0, 30);
+
+  } else if (currentPage === "new") {
+    result = [...result].reverse();
+  }
+
+  if (currentCategory !== "All") {
+    result = result.filter(game =>
+      categoryKey(game.category) === categoryKey(currentCategory)
+    );
+  }
+
+  if (query) {
+    result = result.filter(game =>
+      game.title.toLowerCase().includes(query) ||
+      game.category.toLowerCase().includes(query) ||
+      game.description.toLowerCase().includes(query)
+    );
+  }
+
+  if (sortMode === "az") {
+    result.sort((a, b) => a.title.localeCompare(b.title));
+  } else if (sortMode === "za") {
+    result.sort((a, b) => b.title.localeCompare(a.title));
+  }
+
+  return result;
+}
+
+/* =====================================
+   RENDER GAMES
+===================================== */
+
+function renderGames() {
+  const result = getVisibleGames();
+
+  $("resultCount").textContent =
+    result.length + (result.length === 1 ? " game" : " games");
+
+  const headings = {
+    home: currentCategory === "All"
+      ? "All Games"
+      : currentCategory,
+    popular: "Popular Games",
+    new: "Recently Added",
+    favorites: "Your Favorites",
+    recent: "Recently Played"
+  };
+
+  $("sectionTitle").textContent =
+    headings[currentPage] || "Games";
+
+  const descriptions = {
+    home: "Explore games from all supported providers.",
+    popular: "Explore games from the loaded catalogue.",
+    new: "Recently added to the loaded catalogue.",
+    favorites: "Your saved games in one place.",
+    recent: "Pick up where you left off."
+  };
+
+  $("sectionSubtitle").textContent =
+    descriptions[currentPage] || "";
+
+  if (!result.length) {
+    $("gamesGrid").innerHTML = `
+      <div class="empty-state">
+        <strong>No games found</strong>
+        ${
+          currentPage === "favorites"
+            ? "Tap the heart on a game to save it here."
+            : currentPage === "recent"
+              ? "Play a game and it will appear here."
+              : "Try another category or search term."
+        }
+      </div>
+    `;
+    return;
+  }
+
+  $("gamesGrid").innerHTML = result.map(game => {
+    const isFavorite = favorites.includes(game.id);
+
+    return `
+      <article class="game-card"
+        data-game-id="${escapeHTML(game.id)}">
+
+        ${
+          game.thumb
+            ? `
+              <img
+                class="game-thumb"
+                src="${escapeHTML(game.thumb)}"
+                alt="${escapeHTML(game.title)}"
+                loading="lazy"
+                onerror="this.style.display='none'">
+            `
+            : `
+              <div class="game-placeholder">🎮</div>
+            `
+        }
+
+        <button
+          class="fav-btn ${isFavorite ? "saved" : ""}"
+          data-favorite="${escapeHTML(game.id)}"
+          aria-label="Toggle favorite">
+          ${isFavorite ? "♥" : "♡"}
+        </button>
+
+        <div class="game-info">
+          <div class="game-title">${escapeHTML(game.title)}</div>
+          <div class="game-category">${escapeHTML(game.category)}</div>
+          <div class="game-provider">${escapeHTML(game.provider)}</div>
+        </div>
+
+      </article>
+    `;
+  }).join("");
+}
+
+/* =====================================
+   NAVIGATION AND CATEGORY HANDLING
+===================================== */
+
+function showMainView() {
+  $("homeView").style.display = "block";
+  $("aboutPage").style.display = "none";
+}
+
+function setCategory(category) {
+  currentCategory = category || "All";
+  currentPage = "home";
+
+  showMainView();
+  updateNavActive();
+  renderCategories();
+  renderGames();
+  closeMobileSidebar();
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function updateNavActive() {
+  document.querySelectorAll(".nav-btn").forEach(button => {
+    const page = button.dataset.page;
+    const category = button.dataset.category;
+
+    const isActive = page
+      ? page === currentPage
+      : category
+        ? currentPage === "home" &&
+          categoryKey(category) === categoryKey(currentCategory)
+        : false;
+
+    button.classList.toggle("active", isActive);
+  });
+}
+
+document.addEventListener("click", event => {
+  const categoryButton = event.target.closest("[data-category]");
+
+  if (categoryButton) {
+    setCategory(categoryButton.dataset.category);
+    return;
+  }
+
+  const favoriteButton = event.target.closest("[data-favorite]");
+
+  if (favoriteButton) {
+    event.stopPropagation();
+    toggleFavorite(favoriteButton.dataset.favorite);
+    return;
+  }
+
+  const gameCard = event.target.closest("[data-game-id]");
+
+  if (gameCard) {
+    openGameDetails(gameCard.dataset.gameId);
+  }
+});
+
+/* =====================================
+   FAVORITES
+===================================== */
+
+function toggleFavorite(id) {
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(item => item !== id);
+    showToast("Removed from favorites");
+  } else {
+    favorites.push(id);
+    showToast("Added to favorites ♥");
+  }
+
+  writeStorage("unloq_favorites", favorites);
+
+  renderCategories();
+  renderGames();
+  updateDetailsFavoriteButton();
+}
+
+/* =====================================
+   GAME DETAILS
+===================================== */
+
+function openGameDetails(id) {
+  const game = games.find(item => item.id === id);
+
+  if (!game) return;
+
+  selectedDetailsGame = game;
+
+  $("detailsTitle").textContent = game.title;
+  $("detailsCategory").textContent = game.category;
+
+  $("detailsDescription").textContent =
+    game.description ||
+    "Explore this game and discover how to play.";
+
+  $("detailsInstructions").textContent =
+    game.instructions ||
+    "Instructions are not available for this game.";
+
+  $("detailsProvider").textContent =
+    "Game provided by " + game.provider;
+
+  const image = $("detailsImage");
+
+  if (game.thumb) {
+    image.src = game.thumb;
+    image.style.display = "block";
+  } else {
+    image.removeAttribute("src");
+    image.style.display = "none";
+  }
+
+  updateDetailsFavoriteButton();
+
+  $("detailsOverlay").style.display = "block";
+  $("detailsOverlay").scrollTop = 0;
+
+  document.body.style.overflow = "hidden";
+}
+
+function closeGameDetails() {
+  $("detailsOverlay").style.display = "none";
+  document.body.style.overflow = "";
+
+  selectedDetailsGame = null;
+}
+
+function updateDetailsFavoriteButton() {
+  if (!selectedDetailsGame) return;
+
+  const saved = favorites.includes(selectedDetailsGame.id);
+
+  $("detailsFavoriteBtn").textContent =
+    saved ? "♥ Remove Favorite" : "♡ Add to Favorites";
+}
+
+$("backToLibrary").addEventListener("click", closeGameDetails);
+
+$("detailsPlayBtn").addEventListener("click", () => {
+  if (!selectedDetailsGame) return;
+  openGame(selectedDetailsGame.id);
+});
+
+$("detailsFavoriteBtn").addEventListener("click", () => {
+  if (!selectedDetailsGame) return;
+
+  toggleFavorite(selectedDetailsGame.id);
+  updateDetailsFavoriteButton();
+});
+
+/* =====================================
+   GAME PLAYER
+===================================== */
+
+function openGame(id) {
+  const game = games.find(item => item.id === id);
+
+  if (!game) return;
+
+  currentGame = game;
+
+  recent = [
+    id,
+    ...recent.filter(item => item !== id)
+  ].slice(0, 40);
+
+  writeStorage("unloq_recent", recent);
+
+  $("playerName").textContent = game.title;
+  $("playerOverlay").style.display = "flex";
+  document.body.style.overflow = "hidden";
+
+  $("gameFrame").src = game.embedUrl;
+}
+
+function closeGame() {
+  $("playerOverlay").style.display = "none";
+  $("gameFrame").src = "about:blank";
+
+  currentGame = null;
+
+  if (selectedDetailsGame) {
+    $("detailsOverlay").style.display = "block";
+    document.body.style.overflow = "hidden";
+  } else {
+    document.body.style.overflow = "";
+  }
+}
+
+$("closePlayer").addEventListener("click", closeGame);
+
+$("fullscreenBtn").addEventListener("click", async () => {
+  const frame = $("gameFrame");
+
+  try {
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+    } else if (frame.requestFullscreen) {
+      await frame.requestFullscreen();
+    } else {
+      showToast("Fullscreen isn't supported here.");
+    }
+  } catch {
+    showToast("Fullscreen couldn't be opened.");
+  }
+});
+
+/* =====================================
+   ESCAPE KEY
+===================================== */
+
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape") return;
+
+  if (currentGame) {
+    closeGame();
+  } else if (selectedDetailsGame) {
+    closeGameDetails();
+  }
+});
+
+/* =====================================
+   NAVIGATION PAGES
+===================================== */
+
+function showPage(page) {
+  currentPage = page;
+  currentCategory = "All";
+
+  if (page === "about") {
+    $("homeView").style.display = "none";
+    $("aboutPage").style.display = "block";
+  } else {
+    showMainView();
+  }
+
+  updateNavActive();
+  renderCategories();
+  renderGames();
+  closeMobileSidebar();
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll("[data-page]").forEach(button => {
+  button.addEventListener("click", () => {
+    showPage(button.dataset.page);
+  });
+});
+
+/* =====================================
+   SEARCH
+===================================== */
+
+$("searchInput").addEventListener("input", () => {
+  if (currentPage === "about") {
+    showPage("home");
+  }
+
+  renderGames();
+});
+
+/* =====================================
+   SORTING
+===================================== */
+
+$("sortSelect").addEventListener("change", event => {
+  sortMode = event.target.value;
+  renderGames();
+});
+
+/* =====================================
+   LOAD MORE
+===================================== */
+
+function updateLoadButton() {
+  const button = $("loadMoreBtn");
+
+  button.disabled = loading || feedEnded;
+
+  button.textContent = loading
+    ? "Loading..."
+    : feedEnded
+      ? "No More Games"
+      : "Load More Games";
+
+  button.style.display =
+    feedEnded ? "none" : "inline-block";
+}
+
+$("loadMoreBtn").addEventListener("click", loadGames);
+
+/* =====================================
+   MOBILE SIDEBAR
+===================================== */
+
+function closeMobileSidebar() {
+  $("sidebar").classList.remove("open");
+  $("overlayBg").classList.remove("show");
+}
+
+$("menuBtn").addEventListener("click", () => {
+  $("sidebar").classList.add("open");
+  $("overlayBg").classList.add("show");
+});
+
+$("overlayBg").addEventListener("click", closeMobileSidebar);
+
+/* =====================================
+   HERO BUTTON
+===================================== */
+
+$("exploreBtn").addEventListener("click", () => {
+  $("categoryList").scrollIntoView({
+    behavior: "smooth"
+  });
+});
+
+/* =====================================
+   START APPLICATION
+===================================== */
+
+renderCategories();
+renderGames();
+updateLoadButton();
+
+// Load both providers independently.
+loadGames();
+loadPlaygamaGames();
+
+</script>
+</body>
+</html>
