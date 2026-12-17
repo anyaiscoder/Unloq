@@ -357,6 +357,53 @@ a{color:inherit;text-decoration:none}
   gap:15px;
   flex-wrap:wrap;
 }
+
+.footer{
+  align-items:center;
+}
+
+.footer-left{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+
+.footer-left strong{
+  color:#f5f3ff;
+  font-size:14px;
+}
+
+.footer-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:18px;
+}
+
+.footer-links a{
+  color:#aaa9bd;
+  transition:color .2s;
+}
+
+.footer-links a:hover{
+  color:#a78bfa;
+}
+
+.footer-credit{
+  color:#77768e;
+}
+
+@media(max-width:600px){
+  .footer{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:17px;
+  }
+
+  .footer-links{
+    gap:12px 18px;
+  }
+}
+
 .info-page{
   display:none;
   min-height:60vh;
@@ -696,10 +743,23 @@ a{color:inherit;text-decoration:none}
   <p>Games may be hosted by third-party providers. Their availability and playback are subject to the provider's rules and embedding permissions.</p>
 </section>
 
+
 <footer class="footer">
-  <span>© 2026 UNLOQ. Unlock Your Play.</span>
-  <span>Made for players.</span>
+  <div class="footer-left">
+    <strong>© 2026 UNLOQ.</strong>
+    <span>Unlock Your Play.</span>
+  </div>
+
+  <div class="footer-links">
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+  </div>
+
+  <span class="footer-credit">Made for players. 💜</span>
 </footer>
+
 </div>
 </main>
 </div>
