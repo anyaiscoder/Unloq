@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://unloq-games.vercel.app/sitemap.xml
